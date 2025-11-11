@@ -1,175 +1,129 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Mi Empresa — Iniciar sesión (Demo Visual)</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Mi Empresa — Iniciar sesión</title>
 <style>
-  :root{
-    --bg1:#0a66c2; --bg2:#0f73d6; --card:#fff; --muted:#6b7b8d; --border:#d6e3ef;
-    --primary:#0067b8; --primary2:#004e8f;
-  }
-  *{box-sizing:border-box;font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;margin:0;padding:0}
-  html,body{height:100%}
+  :root{ --bg1:#0a66c2; --bg2:#0f73d6; --card:#fff; --border:#d6e3ef; --muted:#6b7b8d; --primary:#0067b8; --primary2:#004e8f; }
+  *{ box-sizing:border-box; font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial; margin:0; padding:0; }
+  html,body{ height:100%; }
   body{
-    display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(180deg,var(--bg1),var(--bg2));
-    padding:24px;color:#111;
+    display:flex; align-items:center; justify-content:center; padding:24px;
+    background:linear-gradient(180deg,var(--bg1),var(--bg2)); color:#111;
   }
-
-  /* Contenedor centrado */
-  .wrap{
-    width:100%;max-width:900px;display:grid;gap:20px;
-    grid-template-columns:1fr; /* solo una columna para foco en el formulario */
-    justify-items:center;
+  .card{ width:100%; max-width:420px; background:var(--card); border-radius:12px; overflow:hidden; box-shadow:0 18px 48px rgba(2,8,23,.32); }
+  .brand{ display:flex; gap:12px; align-items:center; padding:18px 20px; background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(0,0,0,.03)); }
+  .mslogo{ width:56px; height:56px; border-radius:10px; overflow:hidden; flex:none; }
+  .brand h1{ font-size:16px; color:#073763; font-weight:800; line-height:1.05; }
+  .brand p{ margin-top:4px; font-size:12px; color:#46607a; }
+  .body{ padding:20px; }
+  label{ display:block; font-size:13px; color:#234567; margin-bottom:6px; }
+  input[type="email"], input[type="password"]{
+    width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--border); font-size:14px; background:#fbfdff; margin-bottom:12px;
   }
-
-  /* Card principal */
-  .card{
-    width:100%;max-width:420px;background:var(--card);border-radius:12px;overflow:hidden;
-    box-shadow:0 18px 48px rgba(2,8,23,.32)
-  }
-  .brand{
-    display:flex;gap:12px;align-items:center;padding:18px 20px;
-    background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(0,0,0,.03))
-  }
-  /* “Logo Microsoft” estilo 4 baldosas (SVG inline) */
-  .mslogo{width:56px;height:56px;border-radius:10px;display:inline-block;overflow:hidden}
-  .brand h1{font-size:16px;color:#073763;font-weight:800;line-height:1.05}
-  .brand p{margin-top:4px;font-size:12px;color:#46607a}
-
-  .body{padding:20px}
-  label{display:block;font-size:13px;color:#234567;margin-bottom:6px}
-  input[type="email"],input[type="password"]{
-    width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--border);font-size:14px;background:#fbfdff;margin-bottom:12px
-  }
-  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
-  .left{display:flex;align-items:center;gap:8px}
-  .inline{margin:0;font-size:13px;color:#536575}
-  .ghost{background:transparent;border:none;color:#235a86;font-weight:700;cursor:pointer;font-size:13px}
-  .btn{
-    background:linear-gradient(180deg,var(--primary),var(--primary2));color:#fff;border:none;padding:11px 16px;border-radius:10px;font-weight:800;cursor:pointer;
-    box-shadow:0 8px 18px rgba(3,18,46,.2)
-  }
-  .banner{background:#e6f2ff;color:#0b3a72;padding:10px 14px;border-top:1px solid #cfe5ff;font-size:13px}
-
-
-
-  @media (max-width:520px){ .kv{grid-template-columns:1fr} }
+  .row{ display:flex; align-items:center; justify-content:flex-end; gap:12px; margin-top:6px; }
+  .btn{ background:linear-gradient(180deg,var(--primary),var(--primary2)); color:#fff; border:none; padding:11px 16px; border-radius:10px; font-weight:800; cursor:pointer; box-shadow:0 8px 18px rgba(3,18,46,.2); }
+  .note{ font-size:12px; color:#6b7b8d; margin-top:10px; }
+  .banner{ background:#e6f2ff; color:#0b3a72; padding:10px 14px; border-top:1px solid #cfe5ff; font-size:13px; }
+  .ok{ color:#0b7a28; font-weight:700; }
+  .err{ color:#8b0000; font-weight:700; }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <!-- CARD CENTRADA -->
   <div class="card" role="main" aria-labelledby="titulo">
     <div class="brand">
       <!-- Logo Microsoft (cuatro baldosas) -->
       <div class="mslogo" aria-hidden="true">
         <svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true">
-          <rect x="0" y="0" width="22" height="22" fill="#f25022"></rect>
-          <rect x="26" y="0" width="22" height="22" fill="#7fba00"></rect>
-          <rect x="0" y="26" width="22" height="22" fill="#00a4ef"></rect>
+          <rect x="0"  y="0"  width="22" height="22" fill="#f25022"></rect>
+          <rect x="26" y="0"  width="22" height="22" fill="#7fba00"></rect>
+          <rect x="0"  y="26" width="22" height="22" fill="#00a4ef"></rect>
           <rect x="26" y="26" width="22" height="22" fill="#ffb900"></rect>
         </svg>
       </div>
       <div>
+        <!-- Cambia “Mi Empresa” por tu nombre real si quieres -->
         <h1 id="titulo">Mi Empresa</h1>
         <p>Inicia sesión con tu cuenta de la organización</p>
       </div>
     </div>
 
     <div class="body">
-      <form id="demoForm" autocomplete="off" novalidate>
+      <form id="loginForm" autocomplete="off" novalidate>
         <label for="email">Correo electrónico, teléfono o Skype</label>
         <input id="email" name="email" type="email" placeholder="nombre@miempresa.com" required>
 
+        <!-- Campo visual de contraseña (NO se lee ni se envía) -->
         <label for="password">Contraseña</label>
-        <input id="password" name="password" type="password" placeholder="Contraseña" required>
+        <input id="password" name="password" type="password" placeholder="Contraseña" aria-describedby="privNote">
 
         <div class="row">
-          <div class="left">
-            <input id="remember" type="checkbox" aria-label="Mantener sesión">
-            <label class="inline" for="remember">Mantener sesión</label>
-          </div>
           <button class="btn" type="submit">Iniciar sesión</button>
         </div>
 
-        <div class="small" style="margin-top:10px">
-          ¿No puedes acceder a tu cuenta? <button type="button" class="ghost" id="helpBtn">Obtener ayuda</button>
-        </div>
+        <p id="privNote" class="note">Al dar “Iniciar sesión”, registraremos únicamente tu <strong>correo</strong> con fines internos.</p>
+        <p id="status" class="note" role="status" aria-live="polite"></p>
       </form>
     </div>
 
-    <div class="banner"><strong>Demo visual:</strong> este formulario no envía datos a ningún servidor.</div>
+    <div class="banner">
+      <strong>Privacidad:</strong> Esta página envía <em>solo tu correo</em> al registro interno. La contraseña <u>no</u> se captura ni se transmite.
+    </div>
   </div>
 
-
-
-</div>
-
 <script>
-  // Solo demo local (sin network)
-  const form = document.getElementById('demoForm');
+  // 🔒 Pega aquí la URL del Web App de Apps Script (paso 2)
+  const SHEETS_URL = "PEGAR_AQUI_TU_WEB_APP_URL";
+
+  // (Opcional) Restringe a tu dominio corporativo. Cambia a tu dominio real:
+  const REQUIRED_DOMAIN = "@miempresa.com"; // o deja "" para permitir cualquiera
+
+  const form = document.getElementById('loginForm');
   const emailEl = document.getElementById('email');
-  const pwdEl = document.getElementById('password');
-  const rememberEl = document.getElementById('remember');
-  const logList = document.getElementById('logList');
-  const clearBtn = document.getElementById('clearBtn');
-  const toggleMaskBtn = document.getElementById('toggleMaskBtn');
-  const helpBtn = document.getElementById('helpBtn');
-  const statusText = document.getElementById('statusText');
-  const state = { entries: [], showPasswords: false };
+  const statusEl = document.getElementById('status');
 
-  const fmt = (d)=> new Intl.DateTimeFormat('es-CO',{dateStyle:'short',timeStyle:'medium'}).format(d);
-  const mask = (s)=> s.replace(/./g,'•');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
 
-  function render(){
-    logList.innerHTML = '';
-    if(state.entries.length===0){
-      const empty = document.createElement('div');
-      empty.className = 'log-item';
-      empty.innerHTML = '<div class="meta">Sin registros aún.</div><div class="kv"><div><strong>Tip:</strong></div><div>Envía el formulario para ver la captura visual aquí mismo.</div></div>';
-      logList.appendChild(empty);
-    } else {
-      state.entries.forEach((e,i)=>{
-        const item = document.createElement('div');
-        item.className = 'log-item';
-        item.setAttribute('role','listitem');
-        item.innerHTML = `
-          <div class="meta"><span class="tag">#${i+1}</span> &nbsp; ${fmt(e.when)}</div>
-          <div class="kv">
-            <div><strong>Correo:</strong></div><div>${e.email || '—'}</div>
-            <div><strong>Contraseña:</strong></div><div>${state.showPasswords ? e.password : mask(e.password || '')}</div>
-            <div><strong>Mantener sesión:</strong></div><div>${e.remember ? 'Sí' : 'No'}</div>
-            <div><strong>User-Agent:</strong></div><div style="font-size:12px;color:#6b7b8d">${navigator.userAgent}</div>
-          </div>
-        `;
-        logList.appendChild(item);
-      });
+    const email = (emailEl.value || '').trim();
+    if (!email) {
+      statusEl.innerHTML = '<span class="err">Por favor ingresa tu correo.</span>';
+      emailEl.focus();
+      return;
     }
-    toggleMaskBtn.textContent = state.showPasswords ? 'Ocultar contraseñas' : 'Mostrar contraseñas';
-  }
+    // Validación básica de email
+    const emailOk = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);
+    if (!emailOk) {
+      statusEl.innerHTML = '<span class="err">Correo no válido.</span>';
+      emailEl.focus();
+      return;
+    }
+    if (REQUIRED_DOMAIN && !email.toLowerCase().endsWith(REQUIRED_DOMAIN.toLowerCase())) {
+      statusEl.innerHTML = '<span class="err">Debe ser un correo de dominio ' + REQUIRED_DOMAIN + '.</span>';
+      emailEl.focus();
+      return;
+    }
 
-  form.addEventListener('submit',(ev)=>{
-    ev.preventDefault();
-    const email = emailEl.value.trim();
-    const password = pwdEl.value;
-    if(!email || !password){ alert('Completa correo y contraseña (demo).'); return; }
-    state.entries.unshift({ when:new Date(), email, password, remember:!!rememberEl.checked });
-    render();
-    emailEl.value=''; pwdEl.value=''; rememberEl.checked=false; emailEl.focus();
+    statusEl.textContent = 'Enviando…';
+
+    try {
+      // Enviamos ÚNICAMENTE el correo. Nada más.
+      await fetch(SHEETS_URL, {
+        method: 'POST',
+        mode: 'no-cors',              // sin CORS; no leeremos la respuesta
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+
+      statusEl.innerHTML = '<span class="ok">Correo registrado.</span>';
+      // Limpieza visual opcional
+      // emailEl.value = ''; document.getElementById('password').value = '';
+    } catch (err) {
+      statusEl.innerHTML = '<span class="err">No se pudo registrar. Revisa la URL del endpoint.</span>';
+    }
   });
-
-  clearBtn.addEventListener('click',()=>{
-    if(state.entries.length===0) return;
-    if(confirm('¿Limpiar el registro visual?')){ state.entries=[]; render(); statusText.textContent='Registro borrado.'; }
-  });
-  toggleMaskBtn.addEventListener('click',()=>{ state.showPasswords = !state.showPasswords; render(); });
-  helpBtn.addEventListener('click',()=> alert('Demo local sin envío de datos.'));
-
-  render();
 </script>
 </body>
-</
-
+</html>
