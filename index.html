@@ -53,18 +53,7 @@
   }
   .banner{background:#e6f2ff;color:#0b3a72;padding:10px 14px;border-top:1px solid #cfe5ff;font-size:13px}
 
-  /* Panel de registro visual (opcional, debajo) */
-  .log-card{width:100%;max-width:520px;background:#ffffffdd;border-radius:12px;padding:14px;box-shadow:0 18px 36px rgba(2,8,23,.28)}
-  .log-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .log-title{font-size:15px;font-weight:800;color:#0b3a72}
-  .log-sub{font-size:12px;color:#3d5b78}
-  .actions-top{display:flex;gap:8px}
-  .log-list{margin-top:10px;display:grid;gap:10px;max-height:40vh;overflow:auto;padding-bottom:8px}
-  .log-item{border:1px solid #e6f2ff;border-radius:12px;padding:12px;background:#fbfeff}
-  .meta{font-size:12px;color:#5b7186;margin-bottom:8px}
-  .kv{display:grid;grid-template-columns:120px 1fr;gap:8px;font-size:13px}
-  .tag{display:inline-block;background:#eef6ff;border:1px solid #d6eaff;color:#0b3a72;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800}
-  .small{font-size:12px;color:var(--muted);margin-top:8px}
+
 
   @media (max-width:520px){ .kv{grid-template-columns:1fr} }
 </style>
@@ -115,21 +104,7 @@
     <div class="banner"><strong>Demo visual:</strong> este formulario no envía datos a ningún servidor.</div>
   </div>
 
-  <!-- Registro visual (opcional) -->
-  <section class="log-card" aria-live="polite" aria-label="Registro visual de envíos">
-    <div class="log-header">
-      <div>
-        <div class="log-title">Registro (visual)</div>
-        <div class="log-sub">Muestra local de lo escrito (sin red ni almacenamiento persistente).</div>
-      </div>
-      <div class="actions-top">
-        <button class="ghost" id="toggleMaskBtn" type="button">Mostrar contraseñas</button>
-        <button class="ghost" id="clearBtn" type="button">Limpiar</button>
-      </div>
-    </div>
-    <div id="logList" class="log-list" role="list"></div>
-    <div class="small" style="margin-top:8px">Estado: <span id="statusText">En memoria — se borra al recargar.</span></div>
-  </section>
+
 
 </div>
 
@@ -197,3 +172,4 @@
 </script>
 </body>
 </
+
